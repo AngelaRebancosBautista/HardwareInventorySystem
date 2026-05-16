@@ -1,0 +1,29 @@
+﻿@model Product
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h4>Add Product</h4>
+
+<form method="post">
+    <input class="form-control mb-2" name="ProductName" placeholder="Product Name" />
+
+    <select class="form-control mb-2" name="CategoryId">
+        @foreach (var c in ViewBag.Categories)
+        {
+            <option value="@c.Id">@c.CategoryName</option>
+        }
+    </select>
+
+    <select class="form-control mb-2" name="SupplierId">
+        @foreach (var s in ViewBag.Suppliers)
+        {
+            <option value="@s.Id">@s.SupplierName</option>
+        }
+    </select>
+
+    <input class="form-control mb-2" name="Quantity" placeholder="Quantity" />
+    <input class="form-control mb-2" name="Price" placeholder="Price" />
+
+    <button class="btn btn-success">Save</button>
+</form>

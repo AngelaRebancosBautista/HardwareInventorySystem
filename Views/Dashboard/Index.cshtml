@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h4>Dashboard</h4>
+<p>Welcome back, Admin User!</p>
+
+<!-- STAT CARDS -->
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Total Products</h6>
+                    <h4>1,256</h4>
+                </div>
+                <i class="bi bi-box-seam card-icon text-primary"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Low Stock Items</h6>
+                    <h4 class="text-danger">78</h4>
+                </div>
+                <i class="bi bi-exclamation-triangle card-icon text-warning"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Total Sales Today</h6>
+                    <h4>₱25,340</h4>
+                </div>
+                <i class="bi bi-cash-coin card-icon text-success"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Total Suppliers</h6>
+                    <h4>32</h4>
+                </div>
+                <i class="bi bi-people card-icon text-secondary"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CHARTS -->
+<div class="row mt-4">
+    <div class="col-md-7">
+        <div class="card shadow-sm p-3">
+            <h6>Sales Overview (This Week)</h6>
+            <canvas id="salesChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm p-3">
+            <h6>Stock Status</h6>
+            <canvas id="stockChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- LOW STOCK TABLE -->
+<div class="card shadow-sm mt-4 p-3">
+    <h6>Recent Low Stock Items</h6>
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>PVC Pipe 1/2"</td>
+                <td>Plumbing</td>
+                <td>5</td>
+                <td class="text-danger">Low Stock</td>
+            </tr>
+            <tr>
+                <td>Cement (40kg)</td>
+                <td>Cement</td>
+                <td>4</td>
+                <td class="text-danger">Low Stock</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    new Chart(document.getElementById('salesChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+            datasets: [{
+                label: 'Sales',
+                data: [25000, 18000, 36000, 28000, 42000, 15000, 30000],
+                backgroundColor: '#0d47a1'
+            }]
+        }
+    });
+
+    new Chart(document.getElementById('stockChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['In Stock','Low Stock','Out of Stock'],
+            datasets: [{
+                data: [65,25,10],
+                backgroundColor: ['#4caf50','#ff9800','#f44336']
+            }]
+        }
+    });
+</script>

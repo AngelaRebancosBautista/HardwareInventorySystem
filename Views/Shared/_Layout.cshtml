@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"]</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f6fa;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            position: fixed;
+            background: #0d47a1;
+            color: white;
+        }
+
+            .sidebar h5 {
+                padding: 15px;
+                text-align: center;
+            }
+
+            .sidebar a {
+                color: white;
+                padding: 12px 20px;
+                display: block;
+                text-decoration: none;
+            }
+
+                .sidebar a:hover,
+                .sidebar a.active {
+                    background: #ff9800;
+                }
+
+        .content {
+            margin-left: 230px;
+            padding: 0;
+        }
+
+        .topbar {
+            background: #0d47a1;
+            color: white;
+            padding: 12px 20px;
+        }
+
+        .card-icon {
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h5>HARDWARE<br />INVENTORY</h5>
+        <a class="active" href="/Dashboard">Dashboard</a>
+        <a href="/Products">Products</a>
+        <a href="#">Categories</a>
+        <a href="#">Sales</a>
+        <a href="#">Suppliers</a>
+        <a href="#">Reports</a>
+        <a href="#">Stock Alerts</a>
+        <a href="/Account/Logout">Logout</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+
+        <!-- TOP BAR -->
+        <div class="topbar d-flex justify-content-between align-items-center">
+            <span>Hardware Inventory & Monitoring System</span>
+            <span>
+                <i class="bi bi-bell"></i>
+                Admin User
+            </span>
+        </div>
+
+        <!-- PAGE CONTENT -->
+        <div class="p-4">
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
